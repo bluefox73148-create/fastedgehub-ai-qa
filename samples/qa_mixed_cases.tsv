@@ -1,0 +1,6 @@
+source	target	context
+Wild symbol pays %s	Wild 符号支付 %s	game
+Wild symbol pays %s	百搭符号支付 %s	game
+Win {{amount}} <GO>	赢得金额 <GO>	reward
+Spin	点击这里开始旋转并进入奖励游戏	ui
+Claim your bonus now	Claim your bonus now!!!	reward

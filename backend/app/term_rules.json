@@ -1,0 +1,94 @@
+{
+  "terms": [
+    {
+      "term": "Wild",
+      "preserve_english": true,
+      "severity": "high",
+      "description": "Wild is a product/game term and must not be translated."
+    },
+    {
+      "term": "Bonus",
+      "preserve_english": true,
+      "severity": "medium",
+      "contexts": [
+        "bonus",
+        "reward",
+        "game",
+        "promotion",
+        "campaign"
+      ],
+      "description": "Bonus should remain English in configured bonus/reward scenes."
+    },
+    {
+      "term": "Scatter",
+      "preserve_english": true,
+      "severity": "medium",
+      "configurable": true,
+      "description": "Scatter preservation is configurable and enabled by default."
+    }
+  ],
+  "chinese_variants": [
+    {
+      "term": "Wild",
+      "allowed": [
+        "Wild"
+      ],
+      "blocked": [
+        "百搭",
+        "万能",
+        "荒野"
+      ]
+    },
+    {
+      "term": "Bonus",
+      "allowed": [
+        "Bonus"
+      ],
+      "blocked": [
+        "奖励",
+        "奖金",
+        "红利"
+      ]
+    },
+    {
+      "term": "Scatter",
+      "allowed": [
+        "Scatter"
+      ],
+      "blocked": [
+        "分散",
+        "散布",
+        "分散符号"
+      ]
+    }
+  ],
+  "script_variants": [
+    {
+      "concept": "bonus_reward",
+      "variants": [
+        "奖励",
+        "獎勵",
+        "奖金",
+        "獎金",
+        "红利",
+        "紅利"
+      ]
+    },
+    {
+      "concept": "amount",
+      "variants": [
+        "金额",
+        "金額"
+      ]
+    },
+    {
+      "concept": "wild_symbol",
+      "variants": [
+        "百搭",
+        "百變",
+        "万能",
+        "萬能"
+      ]
+    }
+  ]
+}
