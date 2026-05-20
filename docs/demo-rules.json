@@ -1,0 +1,28 @@
+{
+  "customers": {
+    "demo": {
+      "protected_terms": [
+        {"term": "Wild", "preserve_english": true, "severity": "high"},
+        {"term": "Bonus", "preserve_english": true, "severity": "medium", "contexts": ["reward", "promotion", "game"]},
+        {"term": "Scatter", "preserve_english": true, "severity": "medium", "configurable": true}
+      ],
+      "forbidden_terms": [
+        {"term": "百搭", "severity": "medium"},
+        {"term": "万能", "severity": "medium"}
+      ],
+      "required_terms": [
+        {"source_term": "Free Spins", "target_term": "免费旋转", "severity": "medium"}
+      ],
+      "script_variants": [
+        {"concept": "bonus_reward", "variants": ["奖励", "獎勵", "奖金", "獎金"]}
+      ],
+      "variables": ["%s", "%d", "{{amount}}", "{0}", "<GO>"],
+      "ui": {"max_target_ratio": 1.5},
+      "machine_translation": {
+        "literal_overlap_threshold": 0.65,
+        "english_residue_min_chars": 3,
+        "punctuation_repeat_threshold": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "customers": {
+    "default": {
+      "protected_terms": [
+        {
+          "term": "Wild",
+          "preserve_english": true,
+          "severity": "high",
+          "description": "Wild is a product/game term and must not be translated."
+        },
+        {
+          "term": "Bonus",
+          "preserve_english": true,
+          "severity": "medium",
+          "contexts": ["bonus", "reward", "game", "promotion", "campaign"],
+          "description": "Bonus should remain English in configured bonus/reward scenes."
+        },
+        {
+          "term": "Scatter",
+          "preserve_english": true,
+          "severity": "medium",
+          "configurable": true,
+          "description": "Scatter preservation is configurable and enabled by default."
+        }
+      ],
+      "forbidden_terms": [
+        {
+          "term": "百搭",
+          "severity": "medium",
+          "description": "Do not translate Wild as 百搭."
+        },
+        {
+          "term": "万能",
+          "severity": "medium",
+          "description": "Do not translate Wild as 万能."
+        }
+      ],
+      "required_terms": [
+        {
+          "source_term": "Free Spins",
+          "target_term": "免费旋转",
+          "severity": "medium",
+          "description": "Free Spins should use the approved Chinese term."
+        }
+      ],
+      "script_variants": [
+        {"concept": "bonus_reward", "variants": ["奖励", "獎勵", "奖金", "獎金", "红利", "紅利"]},
+        {"concept": "amount", "variants": ["金额", "金額"]},
+        {"concept": "wild_symbol", "variants": ["百搭", "百變", "万能", "萬能"]}
+      ],
+      "variables": ["%s", "%d", "{{amount}}", "{0}", "<GO>"],
+      "ui": {"max_target_ratio": 1.5},
+      "machine_translation": {
+        "literal_overlap_threshold": 0.65,
+        "english_residue_min_chars": 3,
+        "punctuation_repeat_threshold": 3
+      }
+    },
+    "casino_tw": {
+      "inherits": "default",
+      "required_terms": [
+        {
+          "source_term": "Free Spins",
+          "target_term": "免費旋轉",
+          "severity": "medium",
+          "description": "Taiwan casino locale uses Traditional Chinese wording."
+        }
+      ],
+      "ui": {"max_target_ratio": 1.5}
+    }
+  }
+}

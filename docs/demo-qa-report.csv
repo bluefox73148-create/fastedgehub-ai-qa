@@ -1,0 +1,10 @@
+rule_type,risk_level,row_number,message,expected,actual
+terminology,high,3,Protected term 'Wild' must remain unchanged in the target text.,Wild,百搭符号支付 %s
+terminology,medium,3,Forbidden term '百搭' appears in the target text.,Do not use forbidden term,百搭
+variable,high,4,Variable '{{amount}}' count changed or variable is missing.,{{amount}} x1,{{amount}} x0
+ui_length,medium,5,Target length exceeds 150% of source length.,<= 6 chars,15 chars
+mt_trace,low,6,Potential over-literal translation: target reuses many source English tokens.,literal overlap < 65%,100%
+mt_trace,medium,6,Potential English residue detected in the target text.,Localized target without unintended English residue,Claim / your / now
+terminology,medium,6,Protected term 'Bonus' must remain unchanged in the target text.,Bonus,Claim your bonus now!!!
+mt_trace,low,6,Potential punctuation anomaly detected.,No punctuation repeated 3+ times,!!!
+consistency,low,6,English casing for term 'Bonus' is inconsistent.,Bonus,bonus

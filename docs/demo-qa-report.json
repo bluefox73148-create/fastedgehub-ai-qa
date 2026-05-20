@@ -1,0 +1,106 @@
+{
+  "file": {
+    "filename": "qa_mixed_cases.tsv",
+    "file_type": "tsv",
+    "total_rows": 5,
+    "columns": [
+      "source",
+      "target",
+      "context"
+    ]
+  },
+  "qa": {
+    "risk_level": "high",
+    "summary": {
+      "risk_level": "high",
+      "total_issues": 9,
+      "by_risk": {
+        "low": 3,
+        "medium": 4,
+        "high": 2
+      },
+      "by_rule": {
+        "terminology": 3,
+        "variable": 1,
+        "consistency": 1,
+        "ui_length": 1,
+        "duplicate": 0,
+        "mt_trace": 3
+      }
+    },
+    "issues": [
+      {
+        "row_number": 3,
+        "rule_type": "terminology",
+        "risk_level": "high",
+        "message": "Protected term 'Wild' must remain unchanged in the target text.",
+        "expected": "Wild",
+        "actual": "百搭符号支付 %s"
+      },
+      {
+        "row_number": 3,
+        "rule_type": "terminology",
+        "risk_level": "medium",
+        "message": "Forbidden term '百搭' appears in the target text.",
+        "expected": "Do not use forbidden term",
+        "actual": "百搭"
+      },
+      {
+        "row_number": 4,
+        "rule_type": "variable",
+        "risk_level": "high",
+        "message": "Variable '{{amount}}' count changed or variable is missing.",
+        "expected": "{{amount}} x1",
+        "actual": "{{amount}} x0"
+      },
+      {
+        "row_number": 5,
+        "rule_type": "ui_length",
+        "risk_level": "medium",
+        "message": "Target length exceeds 150% of source length.",
+        "expected": "<= 6 chars",
+        "actual": "15 chars"
+      },
+      {
+        "row_number": 6,
+        "rule_type": "mt_trace",
+        "risk_level": "low",
+        "message": "Potential over-literal translation: target reuses many source English tokens.",
+        "expected": "literal overlap < 65%",
+        "actual": "100%"
+      },
+      {
+        "row_number": 6,
+        "rule_type": "mt_trace",
+        "risk_level": "medium",
+        "message": "Potential English residue detected in the target text.",
+        "expected": "Localized target without unintended English residue",
+        "actual": "Claim / your / now"
+      },
+      {
+        "row_number": 6,
+        "rule_type": "terminology",
+        "risk_level": "medium",
+        "message": "Protected term 'Bonus' must remain unchanged in the target text.",
+        "expected": "Bonus",
+        "actual": "Claim your bonus now!!!"
+      },
+      {
+        "row_number": 6,
+        "rule_type": "mt_trace",
+        "risk_level": "low",
+        "message": "Potential punctuation anomaly detected.",
+        "expected": "No punctuation repeated 3+ times",
+        "actual": "!!!"
+      },
+      {
+        "row_number": 6,
+        "rule_type": "consistency",
+        "risk_level": "low",
+        "message": "English casing for term 'Bonus' is inconsistent.",
+        "expected": "Bonus",
+        "actual": "bonus"
+      }
+    ]
+  }
+}

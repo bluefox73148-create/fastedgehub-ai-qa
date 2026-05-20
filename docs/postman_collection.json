@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "FastEdgeHub AI QA Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "sampleFile",
+      "value": "/absolute/path/to/samples/qa_mixed_cases.tsv"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Upload Preview",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "{{sampleFile}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "QA Check",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/qa/check",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "{{sampleFile}}"
+            },
+            {
+              "key": "customer_id",
+              "type": "text",
+              "value": "default"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Export QA CSV",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/qa/check/export",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "{{sampleFile}}"
+            },
+            {
+              "key": "customer_id",
+              "type": "text",
+              "value": "default"
+            },
+            {
+              "key": "export_format",
+              "type": "text",
+              "value": "csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AI Review",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/ai/review",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "{{sampleFile}}"
+            },
+            {
+              "key": "provider",
+              "type": "text",
+              "value": "heuristic"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
