@@ -24,3 +24,6 @@ Compatibility:
 - Wild / protected terms logic unchanged.
 - Variable checks unchanged.
 - Other deterministic QA rules unchanged.
+
+
+Note: For `match_mode=substring`, validation passes when the target includes required term text.
