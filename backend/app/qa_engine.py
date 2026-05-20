@@ -154,7 +154,7 @@ def _check_required_terms(row_index: int, source: str, target: str, rules: dict[
     for rule in rules.get("required_terms", []):
         source_term = str(rule.get("source_term", ""))
         target_term = str(rule.get("target_term", ""))
-        if source_term and target_term and _contains_case_insensitive(source, source_term) and target_term not in target:
+        if source_term and target_term and _contains_case_insensitive(source, source_term) and not _contains_case_insensitive(target, target_term):
             issues.append(
                 _issue(
                     rule_type="terminology",
