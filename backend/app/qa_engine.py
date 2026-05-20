@@ -161,7 +161,7 @@ def _check_required_terms(row_index: int, source: str, target: str, rules: dict[
         if match_mode == "exact":
             is_match = target.strip() == target_term
         else:
-            is_match = target_term in target
+            is_match = _contains_case_insensitive(target, target_term)
 
         if not is_match:
             issues.append(

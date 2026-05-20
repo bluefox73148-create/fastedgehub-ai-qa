@@ -102,3 +102,39 @@ def test_required_term_exact_mode_is_respected() -> None:
     result = run_qa_checks(dataframe, customer_id="demo", rules_override=rules_override)
 
     assert any("Required target term" in issue["message"] for issue in result["issues"])
+
+
+def test_required_term_substring_match_is_case_insensitive() -> None:
+    dataframe = pd.DataFrame(
+        [
+            {"source": "Free Spins awarded", "target": "已获得免费旋转", "context": "promotion"},
+        ]
+    )
+    rules_override = {
+        "customers": {
+            "demo": {
+                "protected_terms": [],
+                "forbidden_terms": [],
+                "required_terms": [
+                    {
+                        "source_term": "Free Spins",
+                        "target_term": "免费旋轉",
+                        "match_mode": "substring",
+                        "severity": "medium",
+                    }
+                ],
+                "script_variants": [],
+                "variables": ["%s", "%d", "{{amount}}", "{0}", "<GO>"],
+                "ui": {"max_target_ratio": 1.5},
+                "machine_translation": {
+                    "literal_overlap_threshold": 0.99,
+                    "english_residue_min_chars": 100,
+                    "punctuation_repeat_threshold": 10,
+                },
+            }
+        }
+    }
+
+    result = run_qa_checks(dataframe, customer_id="demo", rules_override=rules_override)
+
+    assert not any("Required target term" in issue["message"] for issue in result["issues"])
